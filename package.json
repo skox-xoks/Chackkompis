@@ -1,0 +1,11 @@
+{
+  "name": "chackkompis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ett färgglatt schackträningsverktyg för barn vid riktiga brädet.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
