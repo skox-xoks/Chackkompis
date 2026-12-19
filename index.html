@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17233c">
+  <meta name="description" content="Chackkompis är ett färgglatt verktyg för enkla mattpussel vid riktiga schackbrädet.">
+  <title>Chackkompis – schackpussel för barn</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <a class="brand" href="#" id="brand-link" aria-label="Chackkompis startsida">
+      <span class="brand-mark" aria-hidden="true">♞</span>
+      <span class="brand-name">Chackkompis</span>
+    </a>
+    <div class="header-actions">
+      <div class="score-pill" aria-live="polite" aria-label="Total poäng">
+        <span aria-hidden="true">⭐</span>
+        <strong id="total-score">0</strong>
+        <span>poäng</span>
+      </div>
+      <button class="button button-quiet button-small" id="reset-score" type="button">Nollställ</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home-view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">För barn 6–9 år</span>
+          <h1>Lös matt.<br><span>Ha kul! Lär er schack.</span></h1>
+          <p>En snäll träningskompis att ha bredvid det riktiga schackbrädet. Ställ upp pjäserna, hitta matt och samla poäng tillsammans.</p>
+          <a class="button button-primary button-large" href="#puzzles">Börja med ett pussel <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon" aria-hidden="true">♜</div>
+          <p class="hero-card-label">Dagens mål</p>
+          <p class="hero-card-title">Ett pussel i taget</p>
+          <p>Inga tävlingar mot klockan. Bara nyfikenhet, samarbete och schackglädje.</p>
+          <div class="hero-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <section class="score-overview" aria-labelledby="score-heading">
+        <div>
+          <p class="section-kicker">Ert gemensamma resultat</p>
+          <h2 id="score-heading"><span id="completed-score">0</span> av <span id="total-puzzles">4</span> pussel lösta</h2>
+          <p id="score-message">Börja med det första pusslet och samla poäng tillsammans.</p>
+        </div>
+        <div class="progress-track" id="score-progress" role="progressbar" aria-labelledby="score-heading" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+          <span id="score-progress-fill"></span>
+        </div>
+      </section>
+
+      <section class="puzzle-section" id="puzzles" aria-labelledby="puzzle-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Välj ditt äventyr</p>
+            <h2 id="puzzle-heading">Mattpussel vid riktiga brädet</h2>
+          </div>
+          <p class="section-note">Ställ upp positionen. Appen guidar er.</p>
+        </div>
+        <div class="puzzle-grid" id="puzzle-grid"></div>
+      </section>
+
+      <section class="how-section" aria-labelledby="how-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Så funkar det</p>
+            <h2 id="how-heading">Tre enkla steg</h2>
+          </div>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <span class="step-number">1</span>
+            <div><h3>Ställ upp</h3><p>Följ pjäsinstruktionerna på det riktiga brädet.</p></div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div><h3>Hitta matt</h3><p>Fundera tillsammans. Be om ledtråd om ni vill.</p></div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div><h3>Samla poäng</h3><p>Bästa resultatet för varje pussel sparas.</p></div>
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <section id="puzzle-view" hidden>
+      <button class="button button-quiet back-button" id="back-button" type="button">← Alla pussel</button>
+      <article class="active-puzzle">
+        <header class="active-puzzle-header">
+          <div>
+            <p class="section-kicker" id="puzzle-number"></p>
+            <h1 id="puzzle-title"></h1>
+          </div>
+          <span class="level-badge" id="puzzle-level"></span>
+        </header>
+
+        <div class="puzzle-layout">
+          <div class="board-panel">
+            <div class="chessboard" id="puzzle-board" role="img"></div>
+            <p class="board-caption">Bilden visar utgångsläget. Vita pjäser är ljusa och svarta pjäser är mörka.</p>
+          </div>
+          <div class="instruction-panel">
+            <h2>Ställ upp på riktiga brädet</h2>
+            <p class="setup-text" id="puzzle-setup"></p>
+            <button class="button button-quiet speak-button" id="speak-button" type="button"><span aria-hidden="true">🔊</span> Läs instruktionen</button>
+            <div class="puzzle-actions">
+              <button class="button button-primary" id="solved-button" type="button">Vi löste det! 🎉</button>
+              <button class="button button-secondary" id="hint-button" type="button">Ge mig en ledtråd</button>
+              <button class="button button-text" id="solution-button" type="button">Visa lösningen</button>
+            </div>
+            <div class="hint-box" id="hint-box" hidden>
+              <strong>Ledtråd</strong>
+              <p id="hint-text"></p>
+            </div>
+            <div class="result-box" id="result-box" hidden aria-live="polite">
+              <strong id="result-title"></strong>
+              <p id="result-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <section class="solution-panel" id="solution-panel" hidden aria-labelledby="solution-heading">
+          <div class="solution-copy">
+            <p class="section-kicker">Så här gjorde ni</p>
+            <h2 id="solution-heading">Lösning: <span id="solution-san"></span></h2>
+            <p class="solution-text" id="solution-text"></p>
+            <p id="solution-explanation"></p>
+            <div class="fact-box"><strong>Visste du?</strong><p id="puzzle-fact"></p></div>
+            <button class="button button-primary" id="next-puzzle" type="button">Nästa pussel →</button>
+          </div>
+          <div class="solution-board-wrap">
+            <div class="chessboard chessboard-small" id="solution-board" role="img"></div>
+            <p class="board-caption">Gul ruta: start. Grön ruta: målet.</p>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span aria-hidden="true">♞</span> Chackkompis – gjord för nyfikna schackspelare.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
